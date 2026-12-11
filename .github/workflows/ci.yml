@@ -44,10 +44,10 @@ jobs:
               if not target.is_file():
                   errors.append(f"index.html: missing {value}")
 
-          css_files = list((root / "css").glob("*.css"))
-          for css in css_files:
+          for css in (root / "css").glob("*.css"):
               source = css.read_text(encoding="utf-8")
-              for value in re.findall(r'url\(["\']?(.*?)["\']?\)', source):
+              for value in re.findall(r"url\((.*?)\)", source):
+                  value = value.strip("\"'")
                   parsed = urlparse(value)
                   if parsed.scheme or value.startswith("data:"):
                       continue
