@@ -1,261 +1,148 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="pt-PT">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="fontawesome-free-6.5.2-web/icone/all.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <title>Document</title>
-    <link rel="stylesheet" href="css/index.css">
-    
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Boutique BDA — moda, calçado e acessórios. Mais do que vender produto, oferecemos autoestima.">
+  <meta name="theme-color" content="#ede8df">
+  <title>Boutique BDA | Mais do que vender produto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/icons/fontawesome/icone/all.min.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/products.css">
+  <link rel="stylesheet" href="css/newsletter.css">
+  <link rel="stylesheet" href="css/footer.css">
 </head>
 <body>
-        <header class="container-cabecalho">
-           <img src="img/logo boutique.png" alt="logo impresa" width="8%">
-            
-            <nav class="container-navegador">
-                <a href="#homem">Homem</a>
-                <a href="#mulher">Mulher</a>
-                <a href="#parceiro">Parceiros</a>
-                <a href="#subscrever">Subscrever</a>
-            </nav>
-            <div class="container-busca">
-                <input type="text" name="" id="" placeholder="Pesquisar...">
-                <button>Pesquisar</button>
-        </header>
-        <!--navegacao-->
-        
+  <header class="site-header">
+    <div class="announcement">BOUTIQUE BDA <span>—</span> MAIS DO QUE VENDER PRODUTO, OFERECEMOS AUTOESTIMA</div>
+    <div class="header-inner container">
+      <a class="brand" href="#inicio" aria-label="Boutique BDA, início"><img src="assets/images/logo/logo-boutique.png" alt="Boutique BDA"></a>
+      <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
+      <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
+        <a href="#homem">Homem</a><a href="#mulher">Mulher</a><a href="#parceiros">Parceiros</a><a href="#contactos">Contactos</a>
+      </nav>
+      <form class="search-form" id="search-form" role="search">
+        <label class="sr-only" for="product-search">Pesquisar produtos</label>
+        <input id="product-search" type="search" placeholder="Pesquisar..." autocomplete="off">
+        <button type="submit" aria-label="Pesquisar"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+      </form>
+    </div>
+  </header>
 
+  <main id="inicio">
+    <section class="hero" aria-label="Colecção Boutique BDA">
+      <div class="hero-slides">
+        <img class="hero-slide is-active" src="assets/images/products/men/moda.jpg" alt="Selecção de moda masculina" fetchpriority="high">
+        <img class="hero-slide" src="assets/images/products/men/elegante.jpg" alt="Estilo elegante masculino">
+        <img class="hero-slide" src="assets/images/products/men/sport.jpg" alt="Estilo desportivo">
+      </div>
+      <div class="hero-shade"></div>
+      <div class="hero-content container">
+        <p class="eyebrow">Boutique BDA</p>
+        <h1>O teu estilo.<br><em>A tua identidade.</em></h1>
+        <p>Mais do que vender produto, oferecemos autoestima.</p>
+        <a class="button button-light" href="#homem">Descobrir colecções <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+      <div class="hero-controls" aria-label="Controlos do destaque">
+        <button type="button" class="hero-prev" aria-label="Imagem anterior"><i class="fa-solid fa-chevron-left"></i></button>
+        <div class="hero-dots"><button class="is-active" type="button" aria-label="Mostrar imagem 1"></button><button type="button" aria-label="Mostrar imagem 2"></button><button type="button" aria-label="Mostrar imagem 3"></button></div>
+        <button type="button" class="hero-next" aria-label="Imagem seguinte"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+    </section>
 
-        <img id="slide" src="img/BDA/masculino/moda.jpg" alt="Carrossel" width="100%" height="auto" style="margin-top: 0px; margin-bottom: 0px; border-radius: 10px;">
-        <!--<video src="img/BDA/femenino/v.mp4" controls loop> </video>-->
-    <script>
-        // Lista das imagens
-        var imagens = ["img/BDA/masculino/elegante.jpg", "img/BDA/masculino/moda.jpg", "img/BDA/masculino/sport.jpg"];
-        var indice = 0; // Começa na primeira imagem
+    <section class="intro container">
+      <p class="eyebrow">A escolha é tua</p>
+      <h2>Encontra o teu <em>próximo favorito.</em></h2>
+      <p>Peças para expressar o teu estilo em cada ocasião.</p>
+    </section>
 
-        function trocarImagem() {
-            indice = (indice + 1) % imagens.length; // Avança e reinicia ao fim
-            document.getElementById("slide").src = imagens[indice];
-        }
+    <section class="collection-section container" id="homem">
+      <div class="section-heading"><div><p class="eyebrow">Colecção BDA</p><h2>Para ele</h2></div><span>01 / HOMEM</span></div>
+      <div class="product-grid">
+        <article class="product-card" data-search="calçado sapatos homem masculino">
+          <img src="assets/images/products/men/4.png" alt="Sugestão de calçado masculino" loading="lazy"><div class="product-caption"><h3>Calçado masculino</h3><p>Estilo para cada passo</p></div>
+        </article>
+        <article class="product-card" data-search="calçado sapatos homem masculino">
+          <img src="assets/images/products/men/10.png" alt="Sugestão de calçado masculino" loading="lazy"><div class="product-caption"><h3>Calçado masculino</h3><p>Conforto e presença</p></div>
+        </article>
+        <article class="product-card" data-search="calçado sapatos homem masculino">
+          <img src="assets/images/products/men/13.png" alt="Sugestão de calçado masculino" loading="lazy"><div class="product-caption"><h3>Calçado masculino</h3><p>Detalhes que marcam</p></div>
+        </article>
+        <article class="product-card" data-search="roupa camisa homem masculino">
+          <img src="assets/images/products/shirts/1.png" alt="Sugestão de camisa" loading="lazy"><div class="product-caption"><h3>Camisas</h3><p>O essencial do teu guarda-roupa</p></div>
+        </article>
+        <article class="product-card" data-search="roupa camisa homem masculino">
+          <img src="assets/images/products/shirts/2.png" alt="Sugestão de camisa" loading="lazy"><div class="product-caption"><h3>Camisas</h3><p>Clássico e contemporâneo</p></div>
+        </article>
+      </div>
+    </section>
 
-        // Troca a cada 3 segundos (3000 milissegundos)
-        setInterval(trocarImagem, 3000);
-    </script>
+    <section class="collection-section container" id="mulher">
+      <div class="section-heading"><div><p class="eyebrow">Colecção BDA</p><h2>Para ela</h2></div><span>02 / MULHER</span></div>
+      <div class="product-grid">
+        <article class="product-card" data-search="calçado sapatos mulher feminino">
+          <img src="assets/images/products/women/2.png" alt="Sugestão de calçado feminino" loading="lazy"><div class="product-caption"><h3>Calçado feminino</h3><p>Elegância em cada detalhe</p></div>
+        </article>
+        <article class="product-card" data-search="calçado sapatos mulher feminino">
+          <img src="assets/images/products/women/3.png" alt="Sugestão de calçado feminino" loading="lazy"><div class="product-caption"><h3>Calçado feminino</h3><p>O teu estilo, a tua escolha</p></div>
+        </article>
+        <article class="product-card" data-search="calçado sapatos mulher feminino">
+          <img src="assets/images/products/women/11.png" alt="Sugestão de calçado feminino" loading="lazy"><div class="product-caption"><h3>Calçado feminino</h3><p>Para todos os momentos</p></div>
+        </article>
+        <article class="product-card" data-search="bolsa mala acessórios mulher feminino">
+          <img src="assets/images/products/bags/bolsa.jpg" alt="Sugestão de bolsa" loading="lazy"><div class="product-caption"><h3>Bolsas</h3><p>O toque final do teu look</p></div>
+        </article>
+        <article class="product-card" data-search="bolsa mala acessórios mulher feminino">
+          <img src="assets/images/products/bags/bolsa3.jpg" alt="Sugestão de bolsa" loading="lazy"><div class="product-caption"><h3>Bolsas</h3><p>Praticidade com personalidade</p></div>
+        </article>
+      </div>
+    </section>
 
+    <section class="partner-section" id="parceiros">
+      <div class="container partner-inner">
+        <div><p class="eyebrow">Juntos com a BDA</p><h2>Os nossos <em>parceiros.</em></h2><p>Valorizamos as relações que ajudam a levar estilo e qualidade até ti.</p></div>
+        <img src="assets/images/partners/parceiro.jpg" alt="Parceiro da Boutique BDA" loading="lazy">
+      </div>
+    </section>
 
+    <section class="newsletter-banner container">
+      <div><p class="eyebrow">Fica por dentro</p><h2>Novidades que combinam <em>contigo.</em></h2><p>Descobre novas colecções, colaborações e inspirações.</p></div>
+      <button type="button" class="button" id="open-modal">Subscrever <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+    </section>
+    <p class="no-results container" id="no-results" hidden>Não encontrámos produtos para essa pesquisa. Experimenta outro termo.</p>
+  </main>
 
+  <footer class="site-footer" id="contactos">
+    <div class="footer-main container">
+      <div class="footer-brand-block"><img src="assets/images/logo/logo-boutique.png" alt="Boutique BDA" loading="lazy"><p>Mais do que vender produto, oferecemos autoestima.</p></div>
+      <div><h2>Contactos</h2><ul class="contact-list"><li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Angola, Luanda, Bita-Sapú, Somag</li><li><i class="fa-solid fa-phone" aria-hidden="true"></i> <a href="tel:+244935090982">(+244) 935 090 982</a></li><li><i class="fa-solid fa-envelope" aria-hidden="true"></i> <a href="mailto:danielagostinho@gmail.com">danielagostinho@gmail.com</a></li></ul></div>
+      <div><h2>Segue-nos</h2><div class="social-links"><a href="https://www.facebook.com/profile.php?id=100069725521208" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f"></i></a><a href="https://www.instagram.com/" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a></div></div>
+    </div>
+    <div class="footer-bottom"><p>Boutique BDA © 2026. Todos os direitos reservados.</p></div>
+  </footer>
 
-
-
-
-
-
-
-
-
-         <!--corpo-->
-        <section id="homem" class="container-produtos">
-            <h2>SUGESTÕES BDA PARA HOMENS</h2>
-            
-            <div class="produtos-masculino">
-                <div class="calsados">
-                    <!-- <video controls autoplay muted  src="img/BDA/masculino/v.mp4" controls loop></video> -->
-                    <div id="imagens">
-                        <a href="#"><img src="img/BDA/masculino/4.png" alt="" srcset="" ></a>           
-                        <a href="#"><img src="img/BDA/masculino/10.png" alt="" srcset=""></a>
-                        <a href="#"><img src="img/BDA/masculino/13.png" alt="" srcset=""></a>
-                        <a href="#"><img src="img/BDA/masculino/18.png" alt="" srcset=""></a>
-                        <a href="#"><img src="img/BDA/masculino/26.png" alt="" srcset=""></a>
-            
-                    </div>
-                    
-                    <a href="#" ><button id="botao"> Calsados </button></a>
-                </div>          
-                
-                <div class="camisas">
-                    <div id="imagens">
-                        <img src="img/BDA/camisa/1.png" alt="" srcset="" > 
-                        <img src="img/BDA/camisa/2.png" alt="" srcset="">
-                        <img src="img/BDA/camisa/3.png" alt="" srcset="" >
-                        <img src="img/BDA/camisa/4.png" alt="" srcset="" >
-                        <img src="img/BDA/camisa/3.png" alt="" srcset="" >   
-                    </div>        
-                    <div style="text-align: center;"><a href="#" ><button id="botao"> Roupas </button></a></div>          
-                </div>
-               
-                
-                
-            </div>
-            
-            <h2 id="mulher">SUGESTÕES BDA MULHERES</h2>
-            <div  class="produtos-femenios">
-                
-                <div>
-                    <div class="calsados">
-                        <img src="img/BDA/femenino/2.png" alt="" srcset="">
-                        <img src="img/BDA/femenino/3.png" alt="" srcset="">
-                        <img src="img/BDA/femenino/11.png" alt="" srcset="">
-                        <img src="img/BDA/femenino/14.png" alt="" srcset="">
-                        <img src="img/BDA/femenino/5.png" alt="" srcset="">
-                    </div> 
-                    <div style="text-align: center;"><a href="#" ><button id="botao"> Calsados </button></a></div>
-
-                </div>
-                    
-        
-                <div class="bolsa">
-                    <div class="imagens">
-                        <img src="img/BDA/bolsa/31.png" alt="" srcset="" >
-                        <img src="img/BDA/bolsa/bolsa.jpg" alt="" srcset="">
-                        <img src="img/BDA/bolsa/bolsa3.jpg" alt="" srcset="">
-                        <img src="img/BDA/bolsa/bolsa4.jpg" alt="" srcset="">
-                        <img src="img/BDA/bolsa/bolsa3.jpg" alt="" srcset="">
-                    </div> 
-                    <div style="text-align: center;"><a href="#" ><button id="botao"> Bolsas </button></a></div>           
-                </div>
-            </div >
-        
-           
-
-        
-        </section>
-     
-    
-        <section>
-            <div id="parceiro" class="parceiros">
-                <div>
-                    <h2>Parcéiros</h2>
-                </div>
-                <img src="img/parceiro.jpg" alt="Imagem Centralizada" style="display: block; margin: 0 auto; width: 25%; height: auto; border-radius: 10px;">
-            </div>
-        </section>
-
-         <!--Subscrever-->
-        <section id="subscrever">
-            <div class="modal-overlay" id="modalOverlay">
-                <div class="modal-content">
-                    <button class="close-button" id="closeModalButton">
-                        <i class="fas fa-times"></i>
-                    </button>
-
-                    <img src="img/logo boutique.png" alt="Logo Boutique" width="50%">
-                    <h2>Subscrever</h2>
-                    <p>Introduz o teu endereço de e-mail para descobrires novas coleções, colaborações empolgantes e as tendências mais recentes, à medida que acontecem.</p>
-
-                    <form>
-                        <div class="form-group">
-                            <label for="email">E-mail</label>
-                            <input type="email" id="email" name="email" required>
-                            <p class="error-message" id="emailError">Introduz um endereço de e-mail</p>
-                        </div>
-                        <button type="submit" class="register-button">REGISTAR</button>
-                    </form>
-                </div>
-            </div>    
-        </section>
-        
-    
-        <!--Contactos-->
-        <section class="contatos">
-            <h2>BOLETIM INFORMATIVO</h2>
-            <div class="item">
-                    <div class="dizer">
-                        <div>
-                            <h3>Endreço:</h3>
-                            <p>Angola, Luanda, Bita-Sapú, Somag</p>
-                        </div>
-            
-                        <div>
-                            <h3>Telefone:</h3>
-                            <p>(+244) 935 090 982</p>
-                        </div>
-        
-                        <div>
-                            <h3>Email:</h3>
-                            <p>danielagostinho@gmail.com</p>
-                        </div>
-                    </div>
-                
-                <div>
-                    <img src="img/logo boutique.png" alt="" width="50%">
-                    <p>Receba nossa newsletter e descubra nossas histórias, coleções e surpresas.</p>
-                    <div>
-                        <button type="iscreva-se" id="openModalButton" class="subscribe-button">Subscrever</button>
-                
-                    </div>
-                </div>
-                <div id="social">
-                    <h3>SIGANOS:</h3>
-                    <a href="https://www.facebook.com/profile.php?id=100069725521208" class="link link-1">
-                        <i class="fa-brands fa-facebook " id="lg1"></i>
-                    </a>
-                    <a href="#" class="link link-1">
-                        <i class="fa-brands fa-instagram " id="lg2"></i>
-                    </a>    
-                    <a href="#" class="link link-1">
-                        <i class="fa-brands fa-square-twitter " id="lg3"></i>
-                    </a>   
-                </div>
-                
-            </div>
-            
-        </section>
-
-        
-    
-        <!--Rodape-->
-       <footer class="container-rodape">
-
-            <div>
-                <p>Boutique BDA &copy; 2025 &reg; todos os direitos reservados</p>
-            </div>
-       </footer>
-
-
-       <script>
-        // Elementos do DOM
-        const openModalButton = document.getElementById('openModalButton');
-        const closeModalButton = document.getElementById('closeModalButton');
-        const modalOverlay = document.getElementById('modalOverlay');
-        const emailInput = document.getElementById('email');
-        const emailError = document.getElementById('emailError');
-        const registrationForm = document.querySelector('form');
-
-        // Função para abrir o modal
-        openModalButton.addEventListener('click', function() {
-            modalOverlay.style.display = 'flex'; // Altera para 'flex' para exibir o modal centralizado
-        });
-
-        // Função para fechar o modal
-        closeModalButton.addEventListener('click', function() {
-            modalOverlay.style.display = 'none'; // Define para 'none' para esconder
-        });
-
-        // Fechar o modal clicando fora dele
-        modalOverlay.addEventListener('click', function(event) {
-            // Verifica se o clique foi diretamente no overlay (e não no conteúdo do modal)
-            if (event.target === modalOverlay) {
-                modalOverlay.style.display = 'none';
-            }
-        });
-
-        // Simples validação de e-mail no envio do formulário
-        registrationForm.addEventListener('submit', function(event) {
-            if (!emailInput.value.includes('@') || !emailInput.value.includes('.')) {
-                emailError.style.display = 'block';
-                emailInput.style.borderColor = 'red';
-                event.preventDefault(); // Impede o envio do formulário
-            } else {
-                emailError.style.display = 'none';
-                emailInput.style.borderColor = '#ccc'; // Resetar a cor da borda
-                alert('Formulário enviado com sucesso!');
-                modalOverlay.style.display = 'none'; // Fechar o modal após o "envio"
-                event.preventDefault(); // Para evitar o recarregamento da página na demonstração
-            }
-        });
-    </script>
-    </body>
-
-
+  <div class="modal-overlay" id="newsletter-modal" hidden>
+    <section class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-description">
+      <button class="close-button" type="button" id="close-modal" aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button>
+      <img src="assets/images/logo/logo-boutique.png" alt="Boutique BDA" class="modal-logo">
+      <p class="eyebrow">Novidades BDA</p><h2 id="modal-title">Subscreve a nossa newsletter</h2>
+      <p id="modal-description">Introduz o teu e-mail para acompanhares novidades, colecções e inspirações da Boutique BDA.</p>
+      <form id="newsletter-form" novalidate>
+        <label for="newsletter-email">Endereço de e-mail</label>
+        <input type="email" id="newsletter-email" name="email" placeholder="nome@exemplo.com" required>
+        <p class="form-error" id="email-error" aria-live="polite"></p>
+        <button class="button" type="submit">Registar interesse</button>
+      </form>
+      <p class="form-note" id="form-note">Demonstração: este formulário não envia nem guarda dados.</p>
+    </section>
+  </div>
+  <script src="js/main.js" defer></script>
+  <script src="js/carousel.js" defer></script>
+  <script src="js/search.js" defer></script>
+  <script src="js/newsletter.js" defer></script>
+</body>
 </html>

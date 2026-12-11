@@ -1,0 +1,66 @@
+name: Storefront checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check-site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate HTML and local asset references
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urlparse, unquote
+          import re
+
+          root = Path(".").resolve()
+          page = root / "index.html"
+          errors = []
+
+          class References(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.paths = []
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  for key in ("src", "href"):
+                      value = attrs.get(key, "")
+                      if value:
+                          self.paths.append(value)
+
+          parser = References()
+          parser.feed(page.read_text(encoding="utf-8"))
+          for value in parser.paths:
+              parsed = urlparse(value)
+              if parsed.scheme or value.startswith(("#", "//", "mailto:", "tel:")):
+                  continue
+              target = (root / unquote(parsed.path)).resolve()
+              if not target.is_file():
+                  errors.append(f"index.html: missing {value}")
+
+          css_files = list((root / "css").glob("*.css"))
+          for css in css_files:
+              source = css.read_text(encoding="utf-8")
+              for value in re.findall(r'url\(["\']?(.*?)["\']?\)', source):
+                  parsed = urlparse(value)
+                  if parsed.scheme or value.startswith("data:"):
+                      continue
+                  target = (css.parent / unquote(parsed.path)).resolve()
+                  if not target.is_file():
+                      errors.append(f"{css.relative_to(root)}: missing {value}")
+
+          for required in ["index.html", "README.md", "css/main.css", "js/main.js"]:
+              if not (root / required).is_file():
+                  errors.append(f"missing required file: {required}")
+
+          if errors:
+              print("\n".join(errors))
+              raise SystemExit(1)
+          print("HTML references, CSS assets, and required project files are present.")
+          PY
